@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PropEdge — Real Estate Channel Partner Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/*──────────────────────────────────────────────────────
+  RESET & BASE
+──────────────────────────────────────────────────────*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:#F7F4EF;
+  color:#1A1710;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/*──────────────────────────────────────────────────────
+  TOKENS
+──────────────────────────────────────────────────────*/
+:root{
+  --cream:       #F7F4EF;
+  --cream-dark:  #EDE9E1;
+  --ink:         #1A1710;
+  --ink-mid:     #4A4640;
+  --ink-soft:    #8A8580;
+  --gold:        #C9973A;
+  --gold-light:  #F0D9A8;
+  --gold-dim:    rgba(201,151,58,0.12);
+  --rust:        #B84C2B;
+  --rust-dim:    rgba(184,76,43,0.10);
+  --sage:        #3D6B4F;
+  --sage-dim:    rgba(61,107,79,0.10);
+  --border:      rgba(26,23,16,0.10);
+  --border-mid:  rgba(26,23,16,0.18);
+  --shadow-card: 0 2px 20px rgba(26,23,16,0.07);
+  --shadow-lift: 0 8px 40px rgba(26,23,16,0.12);
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+  --display: 'Playfair Display', Georgia, serif;
+  --body:    'DM Sans', system-ui, sans-serif;
+  --mono:    'DM Mono', monospace;
+}
+
+/*──────────────────────────────────────────────────────
+  SCROLLBAR
+──────────────────────────────────────────────────────*/
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream-dark)}
+::-webkit-scrollbar-thumb{background:var(--gold-light);border-radius:3px}
+
+/*──────────────────────────────────────────────────────
+  LAYOUT
+──────────────────────────────────────────────────────*/
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.section{padding:96px 0}
+.section-sm{padding:64px 0}
+
+/*──────────────────────────────────────────────────────
+  EYEBROW LABEL
+──────────────────────────────────────────────────────*/
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.eyebrow::before{
+  content:'';display:block;
+  width:24px;height:1px;background:var(--gold);
+}
+
+/*──────────────────────────────────────────────────────
+  TYPOGRAPHY
+──────────────────────────────────────────────────────*/
+.display{
+  font-family:var(--display);
+  font-weight:700;
+  line-height:1.08;
+  letter-spacing:-1px;
+  color:var(--ink);
+}
+.display-xl{font-size:clamp(44px,6vw,80px)}
+.display-lg{font-size:clamp(34px,4vw,56px)}
+.display-md{font-size:clamp(26px,3vw,40px)}
+.display-sm{font-size:clamp(20px,2vw,28px)}
+.display em{font-style:italic;color:var(--gold)}
+
+.body-lg{font-size:18px;line-height:1.7;color:var(--ink-mid);font-weight:300}
+.body-md{font-size:15px;line-height:1.65;color:var(--ink-mid)}
+.body-sm{font-size:13px;line-height:1.6;color:var(--ink-soft)}
+
+/*──────────────────────────────────────────────────────
+  BUTTONS
+──────────────────────────────────────────────────────*/
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--body);font-weight:500;
+  border-radius:var(--r-md);
+  padding:13px 26px;font-size:14px;
+  transition:all 0.2s;white-space:nowrap;
+}
+.btn-gold{
+  background:var(--gold);color:#fff;
+  border:1.5px solid var(--gold);
+}
+.book-call-btn{
+  padding:16px 32px;
+  font-size:15px;
+  background:var(--sage);
+  border-color:var(--sage);
+  color:#fff;
+}
+.btn-gold.book-call-btn:hover{background:#2F5A40;border-color:#2F5A40}
+.btn-gold:hover{background:#B5852E;border-color:#B5832E;transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,151,58,0.35)}
+.btn-gold:active{transform:translateY(0)}
+.btn-outline{
+  background:transparent;color:var(--ink);
+  border:1.5px solid var(--border-mid);
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent;color:var(--ink-mid);
+  border:1.5px solid transparent;font-size:13.5px;padding:10px 18px;
+}
+.btn-ghost:hover{color:var(--ink);border-color:var(--border)}
+.btn-icon{
+  width:44px;height:44px;padding:0;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;
+  background:rgba(255,255,255,0.25);
+  transition:transform 0.2s;
+}
+.btn-gold:hover .arrow{transform:translateX(3px)}
+.btn-outline:hover .arrow{transform:translateX(3px)}
+
+/*──────────────────────────────────────────────────────
+  NAV
+──────────────────────────────────────────────────────*/
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 28px;
+  transition:background 0.3s,box-shadow 0.3s,backdrop-filter 0.3s;
+}
+.nav.scrolled{
+  background:rgba(247,244,239,0.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--border);
+}
+.nav-inner{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;gap:24px;
+}
+.logo{
+  font-family:var(--display);font-size:22px;font-weight:700;
+  color:var(--ink);letter-spacing:-0.5px;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{fill:var(--gold);width:18px;height:18px}
+.nav-links{
+  display:flex;align-items:center;gap:4px;flex:1;justify-content:center;
+}
+.nav-links a{
+  font-size:13.5px;font-weight:400;color:var(--ink-mid);
+  padding:7px 14px;border-radius:var(--r-sm);
+  transition:color 0.15s,background 0.15s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--cream-dark)}
+.nav-links a.active{color:var(--gold);font-weight:500}
+.nav-cta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;padding:8px;cursor:pointer}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:1px;transition:all 0.2s}
+
+/*──────────────────────────────────────────────────────
+  HERO
+──────────────────────────────────────────────────────*/
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0;overflow:hidden;
+  position:relative;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(201,151,58,0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(61,107,79,0.08) 0%, transparent 60%),
+    var(--cream);
+}
+/* Architectural grid lines — the signature element */
+.hero-grid{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;
+}
+.hero-grid::before{
+  content:'';position:absolute;
+  right:-60px;top:80px;
+  width:520px;height:520px;
+  border:1px solid rgba(201,151,58,0.18);
+  border-radius:50%;
+  animation:rotateSlow 40s linear infinite;
+}
+.hero-grid::after{
+  content:'';position:absolute;
+  right:20px;top:140px;
+  width:380px;height:380px;
+  border:1px solid rgba(201,151,58,0.10);
+  border-radius:50%;
+  animation:rotateSlow 30s linear infinite reverse;
+}
+@keyframes rotateSlow{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(26,23,16,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,23,16,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:160px 28px 80px;
+  max-width:1160px;margin:0 auto;width:100%;
+}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--cream-dark);border:1px solid var(--border-mid);
+  border-radius:20px;padding:6px 14px 6px 8px;
+  font-size:12px;color:var(--ink-mid);font-weight:400;
+  margin-bottom:28px;
+}
+.hero-chip-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--sage);
+  animation:pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.7)}}
+.hero h1{max-width:780px;margin-bottom:24px}
+.hero-sub{max-width:520px;margin-bottom:40px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:64px}
+.hero-ticker{
+  display:flex;align-items:center;gap:32px;
+  padding-top:32px;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.ticker-item{display:flex;flex-direction:column}
+.ticker-num{
+  font-family:var(--display);font-size:32px;font-weight:700;
+  color:var(--ink);line-height:1;margin-bottom:4px;
+  letter-spacing:-1px;
+}
+.ticker-label{font-size:12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.5px;font-family:var(--mono)}
+.ticker-sep{width:1px;height:40px;background:var(--border);flex-shrink:0}
+
+/* Floating property card */
+.hero-float{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  width:260px;
+  background:#fff;border-radius:var(--r-lg);
+  box-shadow:var(--shadow-lift);
+  overflow:hidden;
+  animation:floatCard 5s ease-in-out infinite;
+  z-index:3;
+}
+@keyframes floatCard{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 12px))}}
+.hero-float-img{
+  height:140px;
+  background:linear-gradient(135deg,#3D6B4F 0%,#2A4D38 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hero-float-img::after{
+  content:'';position:absolute;
+  bottom:-20px;right:-20px;
+  width:100px;height:100px;
+  border:2px solid rgba(255,255,255,0.15);
+  border-radius:50%;
+}
+.hero-float-img svg{opacity:0.4;width:60px;height:60px;fill:white}
+.hero-float-badge{
+  position:absolute;top:10px;left:10px;
+  background:var(--gold);color:#fff;
+  font-size:10px;font-weight:500;font-family:var(--mono);
+  padding:3px 8px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.hero-float-body{padding:16px}
+.hero-float-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.hero-float-sub{font-size:11px;color:var(--ink-soft);margin-bottom:12px}
+.hero-float-row{display:flex;justify-content:space-between;align-items:center}
+.hero-float-stat{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--gold)}
+.hero-float-label{font-size:11px;color:var(--ink-soft)}
+.hero-float-bar{margin-top:10px;height:3px;background:var(--cream-dark);border-radius:2px;overflow:hidden}
+.hero-float-fill{height:100%;width:72%;background:var(--gold);border-radius:2px}
+
+/*──────────────────────────────────────────────────────
+  MARQUEE STRIP
+──────────────────────────────────────────────────────*/
+.marquee-strip{
+  background:var(--ink);
+  padding:14px 0;overflow:hidden;position:relative;
+}
+.marquee-inner{
+  display:flex;gap:0;
+  animation:marquee 25s linear infinite;
+  width:max-content;
+}
+.marquee-item{
+  display:flex;align-items:center;gap:12px;
+  padding:0 32px;
+  font-family:var(--mono);font-size:12px;
+  color:rgba(247,244,239,0.55);
+  letter-spacing:0.5px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.marquee-item strong{color:var(--gold);font-weight:500}
+.marquee-sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0.5}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/*──────────────────────────────────────────────────────
+  ABOUT / INTRO
+──────────────────────────────────────────────────────*/
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.about-visual{position:relative}
+.about-card-stack{position:relative;height:420px}
+.acard{
+  position:absolute;border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-card);
+}
+.acard-main{
+  width:300px;height:340px;left:0;top:0;
+  background:linear-gradient(160deg,var(--ink) 0%,#2D2A22 100%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:24px;
+}
+.acard-main-label{font-size:10px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;font-family:var(--mono);margin-bottom:6px}
+.acard-main-value{font-family:var(--display);font-size:36px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:4px}
+.acard-main-sub{font-size:12px;color:rgba(255,255,255,0.5)}
+.acard-aux{
+  width:200px;height:200px;right:0;bottom:0;
+  background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;
+  border:1px solid var(--border);
+}
+.acard-aux-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:var(--gold-dim);
+  display:flex;align-items:center;justify-content:center;
+}
+.acard-aux-num{font-family:var(--display);font-size:28px;font-weight:700;color:var(--ink);letter-spacing:-1px}
+.acard-aux-label{font-size:12px;color:var(--ink-soft);text-align:center;line-height:1.4}
+.acard-float{
+  width:180px;background:#fff;padding:14px 16px;
+  right:40px;top:20px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;
+}
+.acard-float-icon{
+  width:38px;height:38px;border-radius:10px;background:var(--sage-dim);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.acard-float-text{}
+.acard-float-val{font-size:15px;font-weight:500;color:var(--ink);font-family:var(--mono)}
+.acard-float-lbl{font-size:11px;color:var(--ink-soft)}
+.about-text{}
+.about-pillars{margin-top:36px;display:flex;flex-direction:column;gap:0}
+.pillar{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:18px 0;border-bottom:1px solid var(--border);
+}
+.pillar:first-child{border-top:1px solid var(--border)}
+.pillar-icon{
+  width:42px;height:42px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.pillar-label{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.pillar-desc{font-size:13px;color:var(--ink-soft);line-height:1.55}
+
+/*──────────────────────────────────────────────────────
+  SERVICES
+──────────────────────────────────────────────────────*/
+.services-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:24px;margin-bottom:56px;flex-wrap:wrap;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border-radius:var(--r-lg);overflow:hidden;
+}
+.service-card{
+  background:var(--cream);padding:36px 30px;
+  transition:background 0.2s,transform 0.2s;
+  cursor:default;position:relative;overflow:hidden;
+}
+.service-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.service-card:hover{background:#fff}
+.service-card:hover::after{transform:scaleX(1)}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:20px;
+}
+.service-num{
+  font-family:var(--mono);font-size:11px;color:var(--ink-soft);
+  margin-bottom:10px;
+}
+.service-title{
+  font-family:var(--display);font-size:20px;font-weight:600;
+  color:var(--ink);margin-bottom:10px;line-height:1.25;letter-spacing:-0.3px;
+}
+.service-desc{font-size:13.5px;color:var(--ink-mid);line-height:1.65;margin-bottom:20px}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px}
+.stag{
+  font-size:11px;padding:3px 10px;border-radius:4px;
+  font-family:var(--mono);font-weight:500;
+  background:var(--cream-dark);color:var(--ink-soft);
+  border:1px solid var(--border);
+}
+
+/* Featured service spans 2 columns */
+.service-card.featured{
+  grid-column:span 2;
+  background:var(--ink);
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+}
+.service-card.featured:hover{background:#2D2A22}
+.service-card.featured .service-title{color:#fff}
+.service-card.featured .service-desc{color:rgba(247,244,239,0.65)}
+.service-card.featured .service-num{color:rgba(247,244,239,0.3)}
+.service-card.featured .stag{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.55);border-color:rgba(255,255,255,0.12)}
+.service-feat-visual{
+  background:rgba(255,255,255,0.04);border-radius:var(--r-md);
+  padding:24px;display:flex;flex-direction:column;gap:10px;
+}
+.feat-metric{
+  background:rgba(255,255,255,0.06);border-radius:var(--r-sm);
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
+}
+.feat-metric-label{font-size:12px;color:rgba(255,255,255,0.4);font-family:var(--mono)}
+.feat-metric-value{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--gold)}
+.feat-metric-bar{margin-top:6px;height:3px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden}
+.feat-metric-fill{height:100%;background:var(--gold);border-radius:2px}
+
+/*──────────────────────────────────────────────────────
+  PROCESS
+──────────────────────────────────────────────────────*/
+.process-wrap{background:var(--ink);border-radius:var(--r-xl);padding:64px;overflow:hidden;position:relative}
+.process-wrap::before{
+  content:'';position:absolute;
+  top:-80px;right:-80px;
+  width:300px;height:300px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(201,151,58,0.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.process-header{margin-bottom:52px}
+.process-header .eyebrow{color:var(--gold)}
+.process-header .display{color:#fff}
+.process-steps{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;
+  top:26px;left:26px;right:26px;height:1px;
+  background:rgba(255,255,255,0.1);
+  z-index:0;
+}
+.process-step{position:relative;z-index:1;padding:0 16px;text-align:center}
+.step-circle{
+  width:52px;height:52px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.15);
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  position:relative;
+  transition:border-color 0.2s,background 0.2s;
+}
+.step-circle.active{
+  border-color:var(--gold);
+  background:var(--gold-dim);
+}
+.step-circle.active svg{stroke:var(--gold)}
+.step-circle svg{width:20px;height:20px;stroke:rgba(255,255,255,0.4);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s}
+.step-title{font-size:13px;font-weight:500;color:rgba(255,255,255,0.9);margin-bottom:6px;line-height:1.3}
+.step-desc{font-size:12px;color:rgba(255,255,255,0.4);line-height:1.55}
+
+/*──────────────────────────────────────────────────────
+  RESULTS / NUMBERS
+──────────────────────────────────────────────────────*/
+.results-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border-radius:var(--r-lg);overflow:hidden;
+  margin-bottom:64px;
+}
+.result-cell{
+  background:var(--cream);padding:40px 28px;
+  text-align:center;
+}
+.result-num{
+  font-family:var(--display);font-size:52px;font-weight:700;
+  color:var(--ink);line-height:1;letter-spacing:-2px;margin-bottom:8px;
+}
+.result-num span{font-size:32px;color:var(--gold)}
+.result-label{font-size:13px;color:var(--ink-soft);line-height:1.5;max-width:140px;margin:0 auto}
+
+/* Client logos */
+.logos-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+  padding:40px;
+  background:var(--cream-dark);border-radius:var(--r-lg);
+}
+.logo-chip{
+  font-family:var(--display);font-size:18px;font-weight:700;
+  color:var(--ink-soft);letter-spacing:-0.5px;
+  opacity:0.5;transition:opacity 0.2s;
+}
+.logo-chip:hover{opacity:0.9}
+
+/*──────────────────────────────────────────────────────
+  TESTIMONIALS
+──────────────────────────────────────────────────────*/
+.testimonials-bg{background:var(--cream-dark);border-radius:var(--r-xl);padding:72px 64px}
+.testimonials-header{margin-bottom:48px}
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.testi-card{
+  background:#fff;border-radius:var(--r-lg);padding:28px;
+  border:1px solid var(--border);
+  display:flex;flex-direction:column;gap:16px;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.testi-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px)}
+.testi-stars{display:flex;gap:3px}
+.testi-star{color:var(--gold);font-size:14px}
+.testi-quote{font-size:14px;line-height:1.7;color:var(--ink-mid);font-style:italic;font-family:'Playfair Display',Georgia,serif;flex:1}
+.testi-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:500;
+  flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:500;color:var(--ink)}
+.testi-role{font-size:11px;color:var(--ink-soft)}
+
+/*──────────────────────────────────────────────────────
+  CASE STUDIES
+──────────────────────────────────────────────────────*/
+.cases-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.case-card{
+  border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--border);
+  background:#fff;
+  transition:box-shadow 0.2s,transform 0.2s;cursor:pointer;
+}
+.case-card:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px)}
+.case-img{
+  height:200px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.case-img-label{
+  position:absolute;top:16px;left:16px;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:4px;
+}
+.case-body{padding:24px}
+.case-client{font-family:var(--mono);font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px}
+.case-title{font-family:var(--display);font-size:19px;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.3;letter-spacing:-0.3px}
+.case-desc{font-size:13px;color:var(--ink-mid);line-height:1.6;margin-bottom:20px}
+.case-metrics{display:flex;gap:24px}
+.case-metric-val{font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-0.5px}
+.case-metric-val span{color:var(--gold)}
+.case-metric-lbl{font-size:11px;color:var(--ink-soft)}
+
+/*──────────────────────────────────────────────────────
+  PRICING
+──────────────────────────────────────────────────────*/
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pricing-card{
+  border-radius:var(--r-lg);padding:36px 28px;
+  border:1px solid var(--border);background:#fff;
+  display:flex;flex-direction:column;gap:0;
+  transition:box-shadow 0.2s;
+}
+.pricing-card:hover{box-shadow:var(--shadow-lift)}
+.pricing-card.highlighted{
+  background:var(--ink);border-color:var(--ink);
+}
+.pricing-plan{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-soft);margin-bottom:14px}
+.pricing-card.highlighted .pricing-plan{color:rgba(255,255,255,0.4)}
+.pricing-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  background:var(--gold-dim);color:var(--gold);
+  border:1px solid rgba(201,151,58,0.3);
+  border-radius:4px;padding:3px 8px;margin-bottom:16px;
+}
+.pricing-price{
+  font-family:var(--display);font-size:42px;font-weight:700;
+  color:var(--ink);letter-spacing:-1.5px;margin-bottom:4px;line-height:1;
+}
+.pricing-card.highlighted .pricing-price{color:#fff}
+.pricing-price sup{font-size:20px;vertical-align:super;font-weight:600}
+.pricing-price sub{font-size:14px;font-weight:300;letter-spacing:0}
+.pricing-desc{font-size:13px;color:var(--ink-soft);margin-bottom:28px;line-height:1.5}
+.pricing-card.highlighted .pricing-desc{color:rgba(255,255,255,0.4)}
+.pricing-divider{height:1px;background:var(--border);margin-bottom:24px}
+.pricing-card.highlighted .pricing-divider{background:rgba(255,255,255,0.1)}
+.pricing-features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;flex:1}
+.pf{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink-mid)}
+.pricing-card.highlighted .pf{color:rgba(255,255,255,0.65)}
+.pf-check{
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.pf-check.yes{background:var(--sage-dim)}
+.pf-check.yes svg{stroke:var(--sage);width:10px;height:10px}
+.pf-check.no{background:var(--cream-dark)}
+.pf-check.no svg{stroke:var(--ink-soft);width:10px;height:10px}
+.pricing-btn-gold{
+  width:100%;padding:13px;font-size:14px;font-weight:500;
+  background:var(--gold);color:#fff;border-radius:var(--r-md);
+  transition:opacity 0.2s;
+}
+.pricing-btn-gold:hover{opacity:0.85}
+.pricing-btn-outline{
+  width:100%;padding:13px;font-size:14px;font-weight:500;
+  background:transparent;color:var(--ink);
+  border:1.5px solid var(--border-mid);border-radius:var(--r-md);
+  transition:border-color 0.2s;
+}
+.pricing-btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+/*──────────────────────────────────────────────────────
+  FAQ
+──────────────────────────────────────────────────────*/
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.faq-item{
+  border:1px solid var(--border);border-radius:var(--r-md);
+  background:#fff;overflow:hidden;
+}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:20px 22px;font-size:14px;font-weight:500;color:var(--ink);
+  text-align:left;gap:16px;background:none;border:none;cursor:pointer;
+  transition:color 0.15s;
+}
+.faq-q:hover{color:var(--gold)}
+.faq-icon{
+  width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border-mid);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.faq-icon svg{width:12px;height:12px;stroke:var(--ink-mid);stroke-width:2;fill:none;transition:stroke 0.2s}
+.faq-item.open .faq-icon{transform:rotate(45deg);border-color:var(--gold)}
+.faq-item.open .faq-icon svg{stroke:var(--gold)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease,padding 0.2s;
+  font-size:13.5px;color:var(--ink-mid);line-height:1.65;
+  padding:0 22px;
+}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 20px}
+
+/*──────────────────────────────────────────────────────
+  CTA
+──────────────────────────────────────────────────────*/
+.cta-section{
+  background:var(--ink);border-radius:var(--r-xl);
+  padding:80px;overflow:hidden;position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:48px;
+  flex-wrap:wrap;
+}
+.cta-section::before{
+  content:'';position:absolute;
+  top:-100px;right:-100px;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,151,58,0.2) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cta-section::after{
+  content:'';position:absolute;
+  bottom:-60px;left:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(61,107,79,0.15) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cta-content{position:relative;z-index:1;max-width:520px}
+.cta-content .eyebrow{color:var(--gold)}
+.cta-content .display{color:#fff}
+.cta-content p{font-size:16px;color:rgba(247,244,239,0.6);margin:16px 0 0;line-height:1.65}
+.cta-form{
+  position:relative;z-index:1;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r-lg);padding:32px;min-width:320px;
+}
+.cta-form h3{font-family:var(--display);font-size:22px;font-weight:600;color:#fff;margin-bottom:6px;letter-spacing:-0.3px}
+.cta-form p{font-size:13px;color:rgba(255,255,255,0.45);margin-bottom:24px}
+.form-field{margin-bottom:14px}
+.form-field label{display:block;font-size:11.5px;color:rgba(255,255,255,0.4);font-family:var(--mono);margin-bottom:6px;letter-spacing:0.5px;text-transform:uppercase}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);border-radius:var(--r-sm);
+  padding:11px 14px;font-size:13.5px;font-family:inherit;
+  color:#fff;outline:none;
+  transition:border-color 0.2s;
+}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,0.25)}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--gold)}
+.form-field select option{background:var(--ink);color:var(--cream)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit-btn{
+  width:100%;padding:13px;font-size:14px;font-weight:500;
+  background:var(--gold);color:#fff;border-radius:var(--r-md);
+  transition:opacity 0.2s,transform 0.1s;margin-top:6px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.submit-btn:hover{opacity:0.85}
+.submit-btn:active{transform:scale(0.99)}
+
+/*──────────────────────────────────────────────────────
+  FOOTER
+──────────────────────────────────────────────────────*/
+footer{
+  background:var(--ink);
+  padding:72px 0 32px;margin-top:0;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;
+  margin-bottom:48px;
+}
+.footer-brand .logo{color:#fff;margin-bottom:16px}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.65;max-width:240px;margin-bottom:24px}
+.footer-socials{display:flex;gap:10px}
+.social-link{
+  width:36px;height:36px;border-radius:9px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.15s,border-color 0.15s;
+}
+.social-link:hover{background:rgba(201,151,58,0.15);border-color:rgba(201,151,58,0.4)}
+.social-link svg{width:14px;height:14px;stroke:rgba(255,255,255,0.5);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.footer-col h4{font-size:11px;font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.3);margin-bottom:18px}
+.footer-links-list{display:flex;flex-direction:column;gap:10px}
+.footer-links-list a{font-size:13.5px;color:rgba(255,255,255,0.5);transition:color 0.15s}
+.footer-links-list a:hover{color:rgba(255,255,255,0.9)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  padding-top:28px;border-top:1px solid rgba(255,255,255,0.08);
+}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.25)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:12px;color:rgba(255,255,255,0.25);transition:color 0.15s}
+.footer-legal a:hover{color:rgba(255,255,255,0.6)}
+
+/*──────────────────────────────────────────────────────
+  SECTION HEADINGS
+──────────────────────────────────────────────────────*/
+.section-heading{max-width:600px}
+.section-heading-center{text-align:center;margin:0 auto;max-width:560px}
+
+/*──────────────────────────────────────────────────────
+  TOAST
+──────────────────────────────────────────────────────*/
+.toast{
+  position:fixed;bottom:28px;right:28px;z-index:500;
+  background:var(--sage);color:#fff;
+  border-radius:var(--r-md);padding:14px 20px;
+  font-size:14px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(80px);opacity:0;
+  transition:transform 0.35s ease,opacity 0.35s ease;
+  box-shadow:0 8px 24px rgba(61,107,79,0.4);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+/*──────────────────────────────────────────────────────
+  RESPONSIVE
+──────────────────────────────────────────────────────*/
+@media(max-width:1024px){
+  .hero-float{display:none}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .service-card.featured{grid-column:span 2}
+  .process-wrap{padding:40px 28px}
+  .process-steps{grid-template-columns:1fr 1fr;gap:24px}
+  .process-steps::before{display:none}
+  .testi-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:768px){
+  .section{padding:64px 0}
+  .wrap{padding:0 18px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  .hero-content{padding:120px 18px 64px}
+  .about-card-stack{height:280px}
+  .acard-main{width:220px;height:260px}
+  .acard-aux{width:150px;height:150px;right:0;bottom:0}
+  .acard-float{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .service-card.featured{grid-column:span 1;grid-template-columns:1fr}
+  .results-grid{grid-template-columns:1fr 1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .cases-grid{grid-template-columns:1fr}
+  .cta-section{padding:40px 24px}
+  .testi-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .logos-row{gap:16px}
+  .hero-ticker{gap:16px}
+  .ticker-sep{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!--────────────── NAV ──────────────────────────────-->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22" fill="var(--cream)"/></svg>
+      </div>
+      PropEdge
+    </a>
+    <div class="nav-links">
+      <a href="#about" class="active">About</a>
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#cases">Case Studies</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <button class="btn btn-ghost">Log in</button>
+      <button class="btn btn-gold book-call-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a call <span class="arrow">→</span></button>
+    </div>
+    <div class="nav-hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!--────────────── HERO ─────────────────────────────-->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div class="hero-grid-lines"></div>
+  </div>
+
+  <div class="hero-float">
+    <div class="hero-float-img">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      <span class="hero-float-badge">Live campaign</span>
+    </div>
+    <div class="hero-float-body">
+      <div class="hero-float-title">Prestige Sky Towers</div>
+      <div class="hero-float-sub">Mumbai · Luxury 3 & 4 BHK</div>
+      <div class="hero-float-row">
+        <div>
+          <div class="hero-float-stat">₹2.4Cr+</div>
+          <div class="hero-float-label">avg ticket size</div>
+        </div>
+        <div>
+          <div class="hero-float-stat">342</div>
+          <div class="hero-float-label">qualified leads</div>
+        </div>
+      </div>
+      <div class="hero-float-bar"><div class="hero-float-fill"></div></div>
+      <div class="hero-float-label" style="margin-top:6px;font-size:10px">72% target reached · 18 days left</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-chip">
+      <span class="hero-chip-dot"></span>
+      India's only full-stack real estate CP growth firm
+    </div>
+    <h1 class="display display-xl">
+      We don't just run ads.<br>We <em>sell homes.</em>
+    </h1>
+    <p class="hero-sub body-lg">
+      PropEdge combines performance marketing, creative production, CP network management, and analytics — so your inventory moves faster, at better margins, every cycle.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        Get a growth plan
+        <span class="arrow">→</span>
+      </button>
+      <button class="btn btn-outline" onclick="document.getElementById('cases').scrollIntoView({behavior:'smooth'})">
+        See case studies
+        <span class="arrow" style="border:1.5px solid var(--border-mid)">→</span>
+      </button>
+    </div>
+    <div class="hero-ticker">
+      <div class="ticker-item">
+        <div class="ticker-num" data-target="1200">0</div>
+        <div class="ticker-label">Crores sold</div>
+      </div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item">
+        <div class="ticker-num" data-target="48">0</div>
+        <div class="ticker-label">Developer clients</div>
+      </div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item">
+        <div class="ticker-num" data-target="320">0</div>
+        <div class="ticker-label">Active CP partners</div>
+      </div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item">
+        <div class="ticker-num" data-target="14">0</div>
+        <div class="ticker-label">Cities active</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── MARQUEE ──────────────────────────-->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <div class="marquee-item"><strong>Performance Marketing</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Lead Generation</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Creative Production</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>CP Onboarding</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Site Visit Coordination</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>ROI Dashboards</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>WhatsApp Automation</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Content Writing</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>CP Training</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Performance Marketing</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Lead Generation</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Creative Production</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>CP Onboarding</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Site Visit Coordination</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>ROI Dashboards</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>WhatsApp Automation</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>Content Writing</strong><span class="marquee-sep"></span></div>
+    <div class="marquee-item"><strong>CP Training</strong><span class="marquee-sep"></span></div>
+  </div>
+</div>
+
+<!--────────────── ABOUT ────────────────────────────-->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card-stack">
+          <div class="acard acard-main">
+            <div class="acard-main-label">avg CPL this quarter</div>
+            <div class="acard-main-value">₹410</div>
+            <div class="acard-main-sub">across luxury residential campaigns</div>
+          </div>
+          <div class="acard acard-aux">
+            <div class="acard-aux-icon">
+              <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="acard-aux-num">4.8×</div>
+            <div class="acard-aux-label">avg ROAS on Meta campaigns</div>
+          </div>
+          <div class="acard acard-float">
+            <div class="acard-float-icon">
+              <svg width="18" height="18" fill="none" stroke="var(--sage)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="acard-float-text">
+              <div class="acard-float-val">320+</div>
+              <div class="acard-float-lbl">active CP partners</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">Why PropEdge</span>
+        <h2 class="display display-lg" style="margin-bottom:20px">Real estate growth is a system,<br>not a <em>service</em></h2>
+        <p class="body-lg">Most agencies run ads. We run the entire growth engine — from first impression to signed agreement — for developers and channel partners across India's fastest-growing property markets.</p>
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon" style="background:var(--gold-dim)">
+              <svg width="20" height="20" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="pillar-label">Speed to market</div>
+              <div class="pillar-desc">Campaigns live within 72 hours. Creatives produced in-house — no agency waiting game.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon" style="background:var(--sage-dim)">
+              <svg width="20" height="20" fill="none" stroke="var(--sage)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="pillar-label">Data-first decisions</div>
+              <div class="pillar-desc">Every rupee tracked. Live dashboards, weekly reports, and monthly strategy reviews included.</div>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon" style="background:var(--rust-dim)">
+              <svg width="20" height="20" fill="none" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <div class="pillar-label">Owned CP network</div>
+              <div class="pillar-desc">Access 320+ trained, verified CPs across 14 cities. Activate them for your project in days.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── SERVICES ─────────────────────────-->
+<section class="section" id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="services-header">
+      <div>
+        <span class="eyebrow">What we do</span>
+        <h2 class="display display-lg">Every service your<br>project <em>actually</em> needs</h2>
+      </div>
+      <p class="body-md" style="max-width:320px">Eight tightly integrated services — built specifically for real estate developers and channel partner firms.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- Featured -->
+      <div class="service-card featured">
+        <div>
+          <div class="service-num">01</div>
+          <div class="service-icon" style="background:rgba(201,151,58,0.15)">
+            <svg width="24" height="24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="service-title">Performance Marketing</div>
+          <div class="service-desc">Meta, Google, YouTube, and programmatic campaigns engineered for real estate — with audience segmentation by intent, income, and micro-location.</div>
+          <div class="service-tags">
+            <span class="stag">Meta Ads</span>
+            <span class="stag">Google Search</span>
+            <span class="stag">YouTube</span>
+            <span class="stag">Programmatic</span>
+            <span class="stag">Retargeting</span>
+          </div>
+        </div>
+        <div class="service-feat-visual">
+          <div class="feat-metric">
+            <span class="feat-metric-label">CPL this month</span>
+            <span class="feat-metric-value">₹418</span>
+          </div>
+          <div class="feat-metric-bar"><div class="feat-metric-fill" style="width:82%"></div></div>
+          <div class="feat-metric">
+            <span class="feat-metric-label">Qualified leads</span>
+            <span class="feat-metric-value">1,284</span>
+          </div>
+          <div class="feat-metric-bar"><div class="feat-metric-fill" style="width:68%"></div></div>
+          <div class="feat-metric">
+            <span class="feat-metric-label">ROAS</span>
+            <span class="feat-metric-value">4.8×</span>
+          </div>
+          <div class="feat-metric-bar"><div class="feat-metric-fill" style="width:92%"></div></div>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon" style="background:var(--sage-dim)">
+          <svg width="22" height="22" fill="none" stroke="var(--sage)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="service-title">Digital Creative Studio</div>
+        <div class="service-desc">Static and dynamic creatives built to convert — walk-through videos, 3D renders, social reels, and display banners produced in-house.</div>
+        <div class="service-tags"><span class="stag">Static ads</span><span class="stag">Video/Reels</span><span class="stag">3D renders</span></div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon" style="background:var(--rust-dim)">
+          <svg width="22" height="22" fill="none" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="service-title">CP Network & Onboarding</div>
+        <div class="service-desc">We recruit, vet, and activate channel partners for your project — with onboarding kits, training sessions, and brokerage tracking built in.</div>
+        <div class="service-tags"><span class="stag">Recruitment</span><span class="stag">Verification</span><span class="stag">Training</span></div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon" style="background:var(--gold-dim)">
+          <svg width="22" height="22" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="service-title">WhatsApp & Email Automation</div>
+        <div class="service-desc">Drip sequences, follow-up flows, and broadcast campaigns that nurture leads from inquiry to site visit — automated and personalised at scale.</div>
+        <div class="service-tags"><span class="stag">WhatsApp API</span><span class="stag">Email drips</span><span class="stag">Automation</span></div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon" style="background:rgba(77,158,255,0.1)">
+          <svg width="22" height="22" fill="none" stroke="#4D9EFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="service-title">Site Visit Coordination</div>
+        <div class="service-desc">End-to-end scheduling, reminder sequences, and attendance tracking for site visits — so no qualified lead ever falls through the cracks.</div>
+        <div class="service-tags"><span class="stag">Scheduling</span><span class="stag">Reminders</span><span class="stag">Tracking</span></div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon" style="background:rgba(155,138,255,0.1)">
+          <svg width="22" height="22" fill="none" stroke="#9B8AFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="service-title">Content & SEO Writing</div>
+        <div class="service-desc">Project brochures, website copy, blog articles, and SEO content written by specialists who understand real estate buyers — not generic writers.</div>
+        <div class="service-tags"><span class="stag">SEO articles</span><span class="stag">Brochures</span><span class="stag">Web copy</span></div>
+      </div>
+
+      <!-- Service 7 -->
+      <div class="service-card">
+        <div class="service-num">07</div>
+        <div class="service-icon" style="background:rgba(245,166,35,0.1)">
+          <svg width="22" height="22" fill="none" stroke="#F5A623" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="service-title">ROI Reporting & Analytics</div>
+        <div class="service-desc">Live campaign dashboards, weekly performance reports, and monthly strategy reviews — so you know exactly what's working and why.</div>
+        <div class="service-tags"><span class="stag">Live dashboards</span><span class="stag">Attribution</span><span class="stag">Reports</span></div>
+      </div>
+
+      <!-- Service 8 -->
+      <div class="service-card">
+        <div class="service-num">08</div>
+        <div class="service-icon" style="background:rgba(184,76,43,0.1)">
+          <svg width="22" height="22" fill="none" stroke="var(--rust)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="service-title">CP Training & Certification</div>
+        <div class="service-desc">Structured training modules that upskill your channel partner network on digital tools, objection handling, and conversion best practices.</div>
+        <div class="service-tags"><span class="stag">Digital tools</span><span class="stag">Sales skills</span><span class="stag">Certification</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!--────────────── PROCESS ──────────────────────────-->
+<section class="section-sm" style="padding-top:0">
+  <div class="wrap">
+    <div class="process-wrap">
+      <div class="process-header">
+        <span class="eyebrow">How we work</span>
+        <h2 class="display display-md" style="color:#fff;max-width:480px">From brief to first lead<br>in <em style="color:var(--gold)">under 2 weeks</em></h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-circle active">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div class="step-title">Discovery & audit</div>
+          <div class="step-desc">We audit your current leads, creatives, and CP structure to identify quick wins.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="step-title">Strategy & brief</div>
+          <div class="step-desc">Audience segmentation, creative brief, and campaign architecture in 3 days.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="step-title">Creative production</div>
+          <div class="step-desc">All static, video, and copy assets produced in-house. No outsourcing.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="step-title">Launch & optimise</div>
+          <div class="step-desc">Campaigns go live. Daily optimisation and A/B testing from day one.</div>
+        </div>
+        <div class="process-step">
+          <div class="step-circle">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="step-title">Report & scale</div>
+          <div class="step-desc">Weekly dashboards. What works gets scaled. What doesn't gets cut.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── RESULTS ──────────────────────────-->
+<section class="section" id="results">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow">Proven results</span>
+      <h2 class="display display-lg">Numbers that matter<br>to <em>developers</em></h2>
+    </div>
+    <div class="results-grid">
+      <div class="result-cell">
+        <div class="result-num">₹1200<span>Cr+</span></div>
+        <div class="result-label">total inventory value sold across all clients</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-num">4.8<span>×</span></div>
+        <div class="result-label">average ROAS delivered on Meta campaigns</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-num">₹410</div>
+        <div class="result-label">average cost per qualified lead (luxury segment)</div>
+      </div>
+      <div class="result-cell">
+        <div class="result-num">72<span>h</span></div>
+        <div class="result-label">average time from brief to first campaign live</div>
+      </div>
+    </div>
+    <div class="logos-row">
+      <div class="logo-chip">Prestige</div>
+      <div class="logo-chip">Godrej Properties</div>
+      <div class="logo-chip">Lodha</div>
+      <div class="logo-chip">Raymond Realty</div>
+      <div class="logo-chip">Mahindra Lifespaces</div>
+      <div class="logo-chip">Hiranandani</div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── CASE STUDIES ─────────────────────-->
+<section class="section" id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="services-header">
+      <div>
+        <span class="eyebrow">Case studies</span>
+        <h2 class="display display-lg">Work that moved<br><em>real</em> inventory</h2>
+      </div>
+      <button class="btn btn-outline">View all cases <span class="arrow" style="border:1.5px solid var(--border-mid)">→</span></button>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div class="case-img" style="background:linear-gradient(135deg,#1A3A2A 0%,#2D6B4F 100%)">
+          <svg width="60" height="60" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+          <div class="case-img-label" style="background:rgba(0,0,0,0.4);color:rgba(255,255,255,0.7)">Performance Marketing</div>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Mumbai · Luxury Residential</div>
+          <div class="case-title">From 12,000 CPL to ₹390 — in 6 weeks of campaign restructure</div>
+          <div class="case-desc">A luxury developer in Thane was spending ₹12,000 per lead. We rebuilt their audience architecture, creative mix, and landing page flow from scratch.</div>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-val">96<span>%↓</span></div>
+              <div class="case-metric-lbl">CPL reduction</div>
+            </div>
+            <div>
+              <div class="case-metric-val">340<span>+</span></div>
+              <div class="case-metric-lbl">qualified leads/mo</div>
+            </div>
+            <div>
+              <div class="case-metric-val">₹180<span>Cr</span></div>
+              <div class="case-metric-lbl">inventory sold</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-img" style="background:linear-gradient(135deg,#2D1A0A 0%,#8B4B15 100%)">
+          <svg width="60" height="60" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <div class="case-img-label" style="background:rgba(0,0,0,0.4);color:rgba(255,255,255,0.7)">CP Network Build</div>
+        </div>
+        <div class="case-body">
+          <div class="case-client">Pune · Mixed Use Township</div>
+          <div class="case-title">Built a 180-CP network from zero for a new township launch</div>
+          <div class="case-desc">A first-time developer in Pune had no CP relationships. We recruited, trained, and activated 180 verified channel partners across Pune and PCMC in 45 days.</div>
+          <div class="case-metrics">
+            <div>
+              <div class="case-metric-val">180<span>+</span></div>
+              <div class="case-metric-lbl">CPs activated</div>
+            </div>
+            <div>
+              <div class="case-metric-val">45<span>days</span></div>
+              <div class="case-metric-lbl">to full network</div>
+            </div>
+            <div>
+              <div class="case-metric-val">₹240<span>Cr</span></div>
+              <div class="case-metric-lbl">closed via CPs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── TESTIMONIALS ─────────────────────-->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="testimonials-bg">
+      <div class="testimonials-header">
+        <span class="eyebrow">Client voices</span>
+        <h2 class="display display-md">Heard from the people<br>who <em>signed off</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"PropEdge didn't just bring leads — they brought the right leads. Our site visit to conversion ratio went from 8% to 23% in two months. That's the difference between an agency and a growth partner."</div>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--gold-dim);color:var(--gold)">RV</div>
+            <div>
+              <div class="testi-name">Rajiv Verma</div>
+              <div class="testi-role">Sales Director, Prestige Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"The creative team at PropEdge built our project's entire visual identity in a week. The 3D walkthrough video they produced doubled our engagement rate on Instagram. We've never seen ROI like this."</div>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--sage-dim);color:var(--sage)">SM</div>
+            <div>
+              <div class="testi-name">Sonal Mehta</div>
+              <div class="testi-role">Marketing Head, Raymond Realty</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-quote">"We had 12 channel partners when we started with PropEdge. Six months later we have 89, all trained and actively booking. The CP onboarding system they built is genuinely world-class for India."</div>
+          <div class="testi-author">
+            <div class="testi-avatar" style="background:var(--rust-dim);color:var(--rust)">AK</div>
+            <div>
+              <div class="testi-name">Anil Kapoor</div>
+              <div class="testi-role">MD, Avanthika Developers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── PRICING ──────────────────────────-->
+<section class="section" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow">Pricing</span>
+      <h2 class="display display-lg">Straightforward plans,<br>no <em>surprises</em></h2>
+      <p class="body-md" style="max-width:400px;margin:16px auto 0">All plans include a dedicated account manager, weekly reports, and a free 30-day trial period.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Launchpad</div>
+        <div class="pricing-price"><sup>₹</sup>49K<sub>/mo</sub></div>
+        <div class="pricing-desc">For new projects getting their first digital traction.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Performance marketing (Meta + Google)</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>4 static creatives per month</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>WhatsApp broadcast setup</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Weekly performance report</div>
+          <div class="pf"><div class="pf-check no"><svg viewBox="0 0 12 12"><line x1="3" y1="3" x2="9" y2="9" stroke-linecap="round"/><line x1="9" y1="3" x2="3" y2="9" stroke-linecap="round"/></svg></div>CP network access</div>
+          <div class="pf"><div class="pf-check no"><svg viewBox="0 0 12 12"><line x1="3" y1="3" x2="9" y2="9" stroke-linecap="round"/><line x1="9" y1="3" x2="3" y2="9" stroke-linecap="round"/></svg></div>Site visit coordination</div>
+        </div>
+        <button class="pricing-btn-outline">Get started</button>
+      </div>
+
+      <div class="pricing-card highlighted">
+        <div class="pricing-plan">Growth</div>
+        <div class="pricing-badge">★ Most popular</div>
+        <div class="pricing-price" style="color:#fff"><sup style="color:var(--gold)">₹</sup>1.2L<sub style="color:rgba(255,255,255,0.4)">/mo</sub></div>
+        <div class="pricing-desc">For active projects that need leads, creatives, and CP activation.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full performance marketing suite</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>8 creatives + 2 videos/month</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>WhatsApp + email drip automation</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>CP network access (up to 50 CPs)</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Site visit coordination</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Live ROI dashboard</div>
+        </div>
+        <button class="pricing-btn-gold">Get started</button>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan">Enterprise</div>
+        <div class="pricing-price">Custom</div>
+        <div class="pricing-desc">For large developers or CP firms managing multiple active projects.</div>
+        <div class="pricing-divider"></div>
+        <div class="pricing-features">
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Everything in Growth</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Unlimited creatives & videos</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Full CP network (320+ partners)</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Dedicated campaign team</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Multi-project management</div>
+          <div class="pf"><div class="pf-check yes"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>Monthly strategy review</div>
+        </div>
+        <button class="pricing-btn-outline">Talk to us</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── FAQ ───────────────────────────────-->
+<section class="section-sm" style="padding-top:0">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:40px">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="display display-md">Common questions</h2>
+    </div>
+    <div class="faq-grid" id="faqGrid">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How quickly can you launch a campaign?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">We can have a fully structured Meta and Google campaign live within 72 hours of receiving your project brief, floor plans, and ad budget. The creative production timeline depends on assets available, but we can always launch with existing materials while we produce fresh creatives.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you work with new launches or only existing inventory?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">Both. We have specific launch playbooks for pre-launch, launch, and sustenance phases. New launches often benefit most from our CP onboarding and WhatsApp automation services alongside digital campaigns.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's included in the CP network access?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">You get access to our vetted CP network relevant to your project's city and segment. This includes CP introduction, onboarding kit distribution, briefing sessions, brokerage structure setup, and monthly engagement tracking.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's your minimum budget requirement for ads?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">We recommend a minimum ad spend of ₹1.5L/month for meaningful results in the luxury segment, and ₹75K/month for affordable/mid-segment projects. Our management fee is separate from your ad spend.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you sign NDAs and performance-linked contracts?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">Yes. We sign standard NDAs with all clients. Performance-linked retainers are available for Growth and Enterprise plans where we agree on CPL targets and share upside when we overdeliver.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Which cities do you operate in?
+          <div class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></div>
+        </button>
+        <div class="faq-a">We have active client campaigns in Mumbai, Pune, Bengaluru, Hyderabad, Delhi NCR, Chennai, Ahmedabad, Surat, Nagpur, Kolkata, Kochi, Coimbatore, Jaipur, and Chandigarh. Expansion to new cities is done on a case-by-case basis.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── CTA / CONTACT ────────────────────-->
+<section class="section-sm" id="contact">
+  <div class="wrap">
+    <div class="cta-section">
+      <div class="cta-content">
+        <span class="eyebrow">Get started</span>
+        <h2 class="display display-md">Ready to sell<br>more inventory?</h2>
+        <p>Tell us about your project. We'll come back with a growth plan in 24 hours — no commitment, no fluff.</p>
+        <div style="display:flex;gap:32px;margin-top:36px;flex-wrap:wrap">
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">Email</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.7)">hello@propedge.in</div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">Phone</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.7)">+91 98200 00000</div>
+          </div>
+          <div>
+            <div style="font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:4px">WhatsApp</div>
+            <div style="font-size:14px;color:rgba(255,255,255,0.7)">+91 98200 00001</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-form">
+        <h3>Book a free strategy call</h3>
+        <p>30 minutes. No sales pitch. Just a plan.</p>
+        <div class="form-row">
+          <div class="form-field">
+            <label>First name</label>
+            <input type="text" placeholder="Rahul"/>
+          </div>
+          <div class="form-field">
+            <label>Last name</label>
+            <input type="text" placeholder="Sharma"/>
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Phone number</label>
+          <input type="tel" placeholder="+91 98XXX XXXXX"/>
+        </div>
+        <div class="form-field">
+          <label>Project type</label>
+          <select>
+            <option value="">Select project type</option>
+            <option>Luxury residential (3Cr+)</option>
+            <option>Mid-segment residential</option>
+            <option>Affordable housing</option>
+            <option>Commercial / office</option>
+            <option>Plotted development</option>
+            <option>Township project</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>City</label>
+          <input type="text" placeholder="Mumbai, Pune, Bengaluru…"/>
+        </div>
+        <div class="form-field">
+          <label>Monthly ad budget (₹)</label>
+          <select>
+            <option value="">Select budget range</option>
+            <option>Under ₹1L/month</option>
+            <option>₹1L – ₹3L/month</option>
+            <option>₹3L – ₹10L/month</option>
+            <option>₹10L+/month</option>
+          </select>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit(this)">
+          Book my strategy call
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--────────────── FOOTER ───────────────────────────-->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;margin-bottom:16px">
+          <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22" fill="var(--cream)"/></svg></div>
+          PropEdge
+        </div>
+        <div class="footer-tagline">India's full-stack real estate CP growth firm. Performance marketing, creative production, and CP network management — all under one roof.</div>
+        <div class="footer-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="var(--ink)" stroke="none"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <div class="footer-links-list">
+          <a href="#">Performance marketing</a>
+          <a href="#">Creative studio</a>
+          <a href="#">CP onboarding</a>
+          <a href="#">WhatsApp automation</a>
+          <a href="#">Site visit coordination</a>
+          <a href="#">ROI analytics</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <div class="footer-links-list">
+          <a href="#">About us</a>
+          <a href="#">Case studies</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Partners</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Cities</h4>
+        <div class="footer-links-list">
+          <a href="#">Mumbai</a>
+          <a href="#">Pune</a>
+          <a href="#">Bengaluru</a>
+          <a href="#">Hyderabad</a>
+          <a href="#">Delhi NCR</a>
+          <a href="#">Chennai</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 PropEdge Digital Pvt. Ltd. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+        <a href="#">Cookie policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  Submitted! We'll reach out within 24 hours.
+</div>
+
+<script>
+/* ── NAV SCROLL ──────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* ── COUNTER ANIMATION ───────────────── */
+function animateCounter(el){
+  const target=parseInt(el.dataset.target);
+  const duration=1800;
+  const start=performance.now();
+  function update(now){
+    const progress=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-progress,3);
+    el.textContent=Math.floor(ease*target).toLocaleString('en-IN');
+    if(progress<1)requestAnimationFrame(update);
+    else el.textContent=target.toLocaleString('en-IN');
+  }
+  requestAnimationFrame(update);
+}
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(animateCounter);
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.hero-ticker,.results-grid').forEach(el=>io.observe(el));
+
+/* ── FAQ TOGGLE ──────────────────────── */
+function toggleFaq(btn){
+  const item=btn.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+/* ── FORM SUBMIT ─────────────────────── */
+function handleSubmit(btn){
+  btn.textContent='Sending…';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Sent!';
+    const toast=document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(()=>toast.classList.remove('show'),4000);
+  },1200);
+}
+
+/* ── SCROLL REVEAL ───────────────────── */
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.style.opacity='1';
+      e.target.style.transform='translateY(0)';
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.service-card,.case-card,.testi-card,.pricing-card').forEach(el=>{
+  el.style.opacity='0';
+  el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease,transform 0.5s ease';
+  revealObs.observe(el);
+});
+
+/* ── MOBILE MENU ─────────────────────── */
+function toggleMenu(){
+  const links=document.querySelector('.nav-links');
+  const isOpen=links.style.display==='flex';
+  links.style.cssText=isOpen
+    ?''
+    :'display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(247,244,239,0.97);backdrop-filter:blur(16px);padding:24px 28px;gap:8px;border-bottom:1px solid var(--border);z-index:199';
+}
+
+/* ── PROCESS STEP HOVER ──────────────── */
+document.querySelectorAll('.process-step').forEach(step=>{
+  step.addEventListener('mouseenter',()=>{
+    step.querySelector('.step-circle').classList.add('active');
+  });
+  step.addEventListener('mouseleave',()=>{
+    if(!step.querySelector('.step-circle').dataset.default){
+      step.querySelector('.step-circle').classList.remove('active');
+    }
+  });
+});
+document.querySelector('.process-step .step-circle.active').dataset.default='true';
+
+/* ── ACTIVE NAV LINK ─────────────────── */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-120)current=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+  });
+},{passive:true});
+</script>
+</body>
+</html>
