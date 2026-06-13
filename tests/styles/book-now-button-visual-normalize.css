@@ -1,0 +1,14 @@
+button.book-call-btn,
+button.book-call-btn:hover,
+button.book-call-btn:active,
+button.book-call-btn:focus {
+  background: #c9973a !important;
+  background-color: #c9973a !important;
+  border-color: #c9973a !important;
+  color: #ffffff !important;
+}
+
+button.book-call-btn .arrow {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
